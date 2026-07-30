@@ -50,7 +50,7 @@ public struct BoardColumnView: View {
 
             Divider().opacity(0.1)
 
-            // Task List
+            // Task List inside Column
             ScrollView(.vertical, showsIndicators: false) {
                 VStack(spacing: 8) {
                     ForEach(boardTasks) { task in
@@ -61,6 +61,7 @@ public struct BoardColumnView: View {
                 }
                 .padding(10)
             }
+            .frame(maxHeight: 480)
 
             Divider().opacity(0.1)
 
@@ -68,7 +69,7 @@ public struct BoardColumnView: View {
             VStack(spacing: 8) {
                 if isAddingTask {
                     VStack(alignment: .leading, spacing: 8) {
-                        TextField("Bir başlık girin veya bir bağlantı yapıştırın", text: $newTaskTitle)
+                        TextField("Bir başlık girin...", text: $newTaskTitle)
                             .font(.system(size: 12))
                             .padding(8)
                             .background(Color.white)
@@ -120,7 +121,7 @@ public struct BoardColumnView: View {
             }
             .padding(10)
         }
-        .frame(width: 280)
+        .frame(width: 270)
         .background(Color(hex: board.color))
         .cornerRadius(18)
         .shadow(color: Color.black.opacity(0.12), radius: 8, x: 0, y: 4)

@@ -26,41 +26,45 @@ public struct ContentView: View {
 
     @ViewBuilder
     private var mainAppView: some View {
-        ZStack {
-            // Dynamic Landscape Background Image
-            AsyncImage(url: URL(string: store.currentBackgroundUrl)) { image in
-                image.resizable().aspectRatio(contentMode: .fill)
-            } placeholder: {
-                Color.black
-            }
-            .ignoresSafeArea()
-            .overlay(Color.black.opacity(0.25))
+        VStack(spacing: 0) {
+            // Top Navbar
+            NavbarView(
+                onOpenBackgroundPicker: { isBgPickerPresented = true },
+                onOpenUserManagement: { isUserManagementPresented = true }
+            )
 
-            VStack(spacing: 0) {
-                // Top Navbar
-                NavbarView(
-                    onOpenBackgroundPicker: { isBgPickerPresented = true },
-                    onOpenUserManagement: { isUserManagementPresented = true }
-                )
-
-                // Horizontal Boards Scroll Area
-                ScrollView(.horizontal, showsIndicators: false) {
-                    HStack(alignment: .top, spacing: 16) {
-                        ForEach(store.boards) { board in
-                            BoardColumnView(board: board) { task in
-                                selectedTask = task
-                            }
+            // Main Content Area: Horizontal Boards Scroll
+            ScrollView(.horizontal, showsIndicators: false) {
+                HStack(alignment: .top, spacing: 14) {
+                    ForEach(store.boards) { board in
+                        BoardColumnView(board: board) { task in
+                            selectedTask = task
                         }
-
-                        // Add Board Card
-                        addBoardCard
                     }
-                    .padding(16)
-                }
 
-                Spacer()
+                    // Add Board Card
+                    addBoardCard
+                }
+                .padding(.horizontal, 14)
+                .padding(.top, 14)
+                .padding(.bottom, 20)
             }
+
+            Spacer(minLength: 0)
         }
+        .background(
+            ZStack {
+                AsyncImage(url: URL(string: store.currentBackgroundUrl)) { image in
+                    image.resizable().aspectRatio(contentMode: .fill)
+                } placeholder: {
+                    Color.black
+                }
+                .ignoresSafeArea()
+
+                Color.black.opacity(0.25)
+                    .ignoresSafeArea()
+            }
+        )
         .sheet(isPresented: $isUserManagementPresented) {
             UserManagementView(isPresented: $isUserManagementPresented)
                 .environmentObject(store)
@@ -125,8 +129,8 @@ public struct ContentView: View {
                 }
             }
         }
-        .frame(width: 260, height: isAddingBoard ? 120 : 54)
-        .background(Color.white.opacity(0.2))
+        .frame(width: 250, height: isAddingBoard ? 120 : 54)
+        .background(Color.white.opacity(0.25))
         .background(.ultraThinMaterial)
         .cornerRadius(18)
         .overlay(
