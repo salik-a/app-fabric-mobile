@@ -46,7 +46,7 @@ public struct TaskDetailView: View {
                         Text("Tarih:")
                             .font(.caption)
                             .foregroundColor(.gray)
-                        Text(task.created_at)
+                        Text(task.created_at ?? "")
                             .font(.caption)
                     }
 

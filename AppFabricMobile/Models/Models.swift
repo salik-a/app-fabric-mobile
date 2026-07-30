@@ -34,10 +34,10 @@ public struct UserProfile: Codable, Identifiable, Equatable, Hashable {
 public struct Board: Codable, Identifiable, Equatable, Hashable {
     public var id: String
     public var title: String
-    public var position: Int
+    public var position: Double
     public var color: String
 
-    public init(id: String, title: String, position: Int, color: String = "#f1f2f4") {
+    public init(id: String, title: String, position: Double, color: String = "#f1f2f4") {
         self.id = id
         self.title = title
         self.position = position
@@ -53,8 +53,8 @@ public struct TaskItem: Codable, Identifiable, Equatable, Hashable {
     public var is_completed: Bool
     public var assigned_to: String
     public var created_by: String
-    public var position: Int
-    public var created_at: String
+    public var position: Double
+    public var created_at: String?
 
     public init(
         id: String,
@@ -64,8 +64,8 @@ public struct TaskItem: Codable, Identifiable, Equatable, Hashable {
         is_completed: Bool = false,
         assigned_to: String,
         created_by: String,
-        position: Int,
-        created_at: String = ISO8601DateFormatter().string(from: Date())
+        position: Double,
+        created_at: String? = ISO8601DateFormatter().string(from: Date())
     ) {
         self.id = id
         self.board_id = board_id
